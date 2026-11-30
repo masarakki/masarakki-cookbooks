@@ -1,0 +1,51 @@
+name: static checks
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install \
+            ansible-core==2.20.1 \
+            ansible-lint==26.1.1 \
+            yamllint>=1.38.0
+
+      - name: install galaxy dependencies
+        run: |
+          ansible-galaxy install -r requirements.yml
+          ansible-galaxy collection install community.general
+
+      - name: syntax check
+        run: |
+          for playbook in laptop.yml desktop.yml storage.yml; do
+            ansible-playbook -i localhost, --syntax-check "$playbook"
+          done
+
+      - name: ansible-lint
+        run: ansible-lint
+
+      - name: yamllint
+        run: yamllint -d relaxed $(git ls-files '*.yml' '*.yaml')
+
+      - name: python compile
+        run: python3 -m py_compile storage/filter_plugins/append.py
+
+      - name: whitespace check
+        run: git diff --check
