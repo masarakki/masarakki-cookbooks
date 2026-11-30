@@ -1,0 +1,21 @@
+# リポジトリのガイドライン
+
+## 構成
+
+- ルートの `laptop.yml`、`desktop.yml`、`storage.yml` が Playbook です。トップレベルの `commons/`、`client/`、`developer/`、`laptop/`、`desktop/`、`storage/` が Ansible ロールです。
+- ロールには `defaults/`、`vars/`、`handlers/` はありません。設定は Playbook の `vars` とタスクファイルに直接記述されています。
+- `Vagrantfile` にはテスト用 VM である `laptop`、`desktop`、`storage` が定義され、それぞれ同名の Playbook に対応しています。`storage` VM は `.vagrant/disks/` 配下にディスクを作成します。
+
+## コマンド
+
+- 新規チェックアウト時は `ansible-galaxy install -r requirements.yml` を実行してください。`ahharu.mdadm` と `bertvv.samba` は外部ロールで、`roles/` は gitignore されています。
+- 検証は `vagrant provision`（README 参照）で行います。特定の VM のみを対象にする場合は `vagrant provision laptop` / `vagrant provision desktop` / `vagrant provision storage` を使ってください。
+- lint、test、formatter、typecheck、CI の設定はありません。Vagrant のプロビジョニングが唯一の検証手段です。
+
+## 規約と注意点
+
+- Playbook では `become: true` を使用します。ユーザー固有のタスクは `loop_var: user` で `users` をループ処理します。`anyenvs` や `prezto_plugins` などのユーザーごとのオプションは Playbook の `users` エントリに記述してください。
+- ユーザーごとのタスクブロックでは `become_user: "{{ user.name }}"` と、`ZDOTDIR` および `XDG_*` を含む `environment` ブロックを設定します。新しいユーザータスクは必ずこのブロック内に記述してください。
+- `$HOME`、`$ZDOTDIR`、`$XDG_CONFIG_HOME` などのパスは Jinja 式ではなく、リモートシェルの変数として意図的にそのまま記述しています。このスタイルを維持してください。
+- `storage/filter_plugins/append.py` がカスタムフィルタ `append` を提供します。これは RAID デバイス名を作成するために `storage.devices | map('append', '1')` で使用されています。
+- `storage.yml` では `/dev/sdb`〜`/dev/sdg` を列挙していますが、`Vagrantfile` は 8 台のディスクを接続します。ストレージデバイスを変更する場合は両方を同時に変更してください。
