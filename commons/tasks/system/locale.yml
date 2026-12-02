@@ -1,3 +1,10 @@
 - name: set timezone
   timezone:
     name: Asia/Tokyo
+- name: generate locales
+  community.general.locale_gen:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - en_US.UTF-8
+    - ja_JP.UTF-8
