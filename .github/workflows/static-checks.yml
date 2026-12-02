@@ -30,7 +30,6 @@ jobs:
       - name: install galaxy dependencies
         run: |
           ansible-galaxy install -r requirements.yml
-          ansible-galaxy collection install community.general
 
       - name: syntax check
         run: |
