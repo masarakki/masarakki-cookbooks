@@ -2,6 +2,7 @@
   apt:
     name:
       - curl
+      - unzip
       - xclip
       - lv
       - bat
