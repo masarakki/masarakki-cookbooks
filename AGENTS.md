@@ -3,6 +3,15 @@
 ## 構成
 
 - ルートの `laptop.yml`、`desktop.yml`、`storage.yml` が Playbook です。トップレベルの `commons/`、`client/`、`developer/`、`laptop/`、`desktop/`、`storage/` が Ansible ロールです。
+- Playbook はマシン種別、Role は関心事として分割します。設定は、それを必要とする最も狭い責務の Role に置いてください。
+- 各 Role の責務は次のとおりです。
+  - `commons`: 全マシン共通の OS 基盤。ユーザー、ロケール、apt リポジトリ/鍵、基本パッケージ、システム設定
+  - `client`: desktop/laptop 共通のユーザー環境とアプリ。zsh/prezto、XDG、GUI アプリ、IME、snap
+  - `developer`: desktop/laptop 共通の開発環境。ビルドツール、git/gh、anyenv、GitHub バイナリ、開発用リポジトリ
+  - `desktop`: desktop 固有の設定とアプリ。Steam など
+  - `laptop`: laptop 固有のハードウェア設定。キーボードなど
+  - `storage`: storage サーバー機能。RAID、ユーザーディレクトリ、Samba
+- 何でも集める `host` Role は作りません。既存 Role に当てはまらない設定は、独立した関心事の Role に分けてください。
 - ロールには `defaults/`、`vars/`、`handlers/` はありません。設定は Playbook の `vars` とタスクファイルに直接記述されています。
 - `Vagrantfile` にはテスト用 VM である `laptop`、`desktop`、`storage` が定義され、それぞれ同名の Playbook に対応しています。`storage` VM は `.vagrant/disks/` 配下にディスクを作成します。
 
