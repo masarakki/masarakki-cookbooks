@@ -35,14 +35,8 @@
 - name: remove legacy user binaries
   vars:
     managed_binaries:
-      - bazelisk
-      - ecspresso
       - ghq
-      - goofys
-      - jsonnet
-      - jsonnetfmt
       - pinact
-      - saml2aws
   file:
     path: "/home/{{ item.0 }}/bin/{{ item.1 }}"
     state: absent

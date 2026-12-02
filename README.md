@@ -13,8 +13,8 @@ add to /etc/ansible/hosts
 
 ## github binaries
 
-The developer role installs a daily systemd timer that updates managed Go
-command-line tools from GitHub Releases.
+The developer role installs a daily systemd timer that updates `ghq` and
+`pinact` from GitHub Releases.
 
     $ sudo /usr/local/libexec/github-binaries/update.py --dry-run
     $ sudo /usr/local/libexec/github-binaries/update.py
