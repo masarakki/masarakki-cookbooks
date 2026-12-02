@@ -38,14 +38,3 @@
     cmd: /opt/github-binaries/update.py
   register: github_binaries_update
   changed_when: "'CHANGED ' in github_binaries_update.stdout"
-- name: remove legacy user binaries
-  vars:
-    managed_binaries:
-      - ghq
-      - pinact
-  file:
-    path: "/home/{{ item.0 }}/bin/{{ item.1 }}"
-    state: absent
-  loop: "{{ users | map(attribute='name') | product(managed_binaries) | list }}"
-  loop_control:
-    label: "{{ item.0 }}/{{ item.1 }}"
