@@ -23,6 +23,7 @@
       - git
       - gh
       - ansible
+      - python3-yaml
 - name: install snap packages
   community.general.snap:
     name:
@@ -38,3 +39,5 @@
   community.general.snap_alias:
     name: git-delta-snap.delta
     alias: delta
+- name: setup github binaries
+  include_tasks: github_binaries.yml
