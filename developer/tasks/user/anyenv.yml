@@ -1,5 +1,13 @@
 - name: setup anyenv
   block:
+    - name: create anyenv directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0700"
+      loop:
+        - "{{ anyenv_root }}"
+        - "{{ anyenv_config_root }}"
     - name: set ANYENV_ROOT
       lineinfile:
         path: "$ZDOTDIR/.zshenv"
@@ -28,7 +36,7 @@
       shell:
         cmd: yes | {{ anyenv_root }}/bin/anyenv install --init
         executable: zsh
-        creates: "$XDG_CONFIG_HOME/anyenv/anyenv-install"
+        creates: "{{ anyenv_config_root }}/anyenv-install"
     - name: install envs
       loop: "{{ user.anyenvs }}"
       shell:
@@ -36,6 +44,7 @@
         executable: zsh
         creates: "{{ anyenv_root }}/envs/{{ item }}"
   vars:
-    anyenv_root: "$HOME/.local/share/anyenv"
+    anyenv_root: "$XDG_DATA_HOME/anyenv"
+    anyenv_config_root: "$XDG_CONFIG_HOME/anyenv"
   environment:
     ANYENV_ROOT: "{{ anyenv_root }}"
