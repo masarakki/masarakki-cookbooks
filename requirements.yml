@@ -1,2 +1,6 @@
-- name: ahharu.mdadm
-- name: bertvv.samba
+roles:
+  - name: ahharu.mdadm
+  - name: bertvv.samba
+
+collections:
+  - name: community.general
