@@ -1,0 +1,17 @@
+tools:
+  - name: ghq
+    repo: x-motemen/ghq
+    asset: '^ghq_linux_amd64\.zip$'
+    checksum_asset: '^SHASUMS$'
+    type: zip
+    binaries:
+      - source: ghq_linux_amd64/ghq
+        dest: ghq
+  - name: pinact
+    repo: suzuki-shunsuke/pinact
+    asset: '^pinact_linux_amd64\.tar\.gz$'
+    checksum_asset: '^pinact_[0-9][^/]*_checksums\.txt$'
+    type: tar
+    binaries:
+      - source: pinact
+        dest: pinact

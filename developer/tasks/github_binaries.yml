@@ -10,8 +10,8 @@
     mode: '0755'
 - name: install github binaries manifest
   copy:
-    src: github-binaries/tools.json
-    dest: /usr/local/libexec/github-binaries/tools.json
+    src: github-binaries/tools.yml
+    dest: /usr/local/libexec/github-binaries/tools.yml
     mode: '0644'
 - name: install github binaries systemd units
   copy:

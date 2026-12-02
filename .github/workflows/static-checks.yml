@@ -52,8 +52,11 @@ jobs:
 
       - name: validate github binaries manifest
         run: |
-          python3 -m json.tool \
-            developer/files/github-binaries/tools.json > /dev/null
+          python3 - <<'PY'
+          import yaml
+          with open("developer/files/github-binaries/tools.yml") as source:
+              yaml.safe_load(source)
+          PY
 
       - name: whitespace check
         run: git diff --check

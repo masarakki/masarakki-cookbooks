@@ -18,11 +18,13 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+import yaml
+
 API_URL = "https://api.github.com/repos/{repo}/releases/latest"
 STATE_DIR = Path("/var/lib/github-binaries")
 CACHE_DIR = Path("/var/cache/github-binaries")
 BIN_DIR = Path("/usr/local/bin")
-MANIFEST_PATH = Path(__file__).with_name("tools.json")
+MANIFEST_PATH = Path(__file__).with_name("tools.yml")
 ELF_MAGIC = b"\x7fELF"
 CHECKSUM_PATTERN = re.compile(r"^[0-9a-f]{40}$|^[0-9a-f]{64}$")
 
@@ -155,12 +157,21 @@ def read_archive_member(archive_type, path, source):
 
 
 def validate_tool(tool):
+    if not isinstance(tool, dict):
+        raise RuntimeError("tool entry must be a mapping")
+    for key in ("name", "repo", "asset", "type", "binaries"):
+        if key not in tool:
+            raise RuntimeError(f"missing {key} in tool entry")
     name = tool["name"]
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
         raise RuntimeError(f"invalid tool name: {name}")
     if tool["type"] not in ("zip", "tar", "raw"):
         raise RuntimeError(f"invalid archive type for {name}: {tool['type']}")
+    if not isinstance(tool["binaries"], list):
+        raise RuntimeError(f"binaries for {name} must be a list")
     for binary in tool["binaries"]:
+        if not isinstance(binary, dict) or "dest" not in binary:
+            raise RuntimeError(f"invalid binary entry for {name}")
         dest = binary["dest"]
         if not re.fullmatch(r"[A-Za-z0-9._+-]+", dest):
             raise RuntimeError(f"invalid binary destination for {name}: {dest}")
@@ -170,7 +181,9 @@ def validate_tool(tool):
 
 def load_manifest(path):
     with path.open(encoding="utf-8") as source:
-        manifest = json.load(source)
+        manifest = yaml.safe_load(source)
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("tools"), list):
+        raise RuntimeError(f"invalid manifest: {path}")
     tools = manifest["tools"]
     names = set()
     for tool in tools:

@@ -23,6 +23,7 @@
       - git
       - gh
       - ansible
+      - python3-yaml
 - name: install snap packages
   community.general.snap:
     name:
