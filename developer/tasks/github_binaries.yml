@@ -1,0 +1,51 @@
+- name: create github binaries libexec directory
+  file:
+    path: /usr/local/libexec/github-binaries
+    state: directory
+    mode: '0755'
+- name: install github binaries updater
+  copy:
+    src: github-binaries/update.py
+    dest: /usr/local/libexec/github-binaries/update.py
+    mode: '0755'
+- name: install github binaries manifest
+  copy:
+    src: github-binaries/tools.json
+    dest: /usr/local/libexec/github-binaries/tools.json
+    mode: '0644'
+- name: install github binaries systemd units
+  copy:
+    src: "systemd/{{ item }}"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: '0644'
+  loop:
+    - github-binaries.service
+    - github-binaries.timer
+- name: enable github binaries timer
+  systemd:
+    name: github-binaries.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+- name: update github binaries
+  command:
+    cmd: /usr/local/libexec/github-binaries/update.py
+  register: github_binaries_update
+  changed_when: "'CHANGED ' in github_binaries_update.stdout"
+- name: remove legacy user binaries
+  vars:
+    managed_binaries:
+      - bazelisk
+      - ecspresso
+      - ghq
+      - goofys
+      - jsonnet
+      - jsonnetfmt
+      - pinact
+      - saml2aws
+  file:
+    path: "/home/{{ item.0 }}/bin/{{ item.1 }}"
+    state: absent
+  loop: "{{ users | map(attribute='name') | product(managed_binaries) | list }}"
+  loop_control:
+    label: "{{ item.0 }}/{{ item.1 }}"

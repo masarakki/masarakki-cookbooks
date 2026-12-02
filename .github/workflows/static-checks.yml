@@ -45,7 +45,15 @@ jobs:
         run: yamllint -d relaxed $(git ls-files '*.yml' '*.yaml')
 
       - name: python compile
-        run: python3 -m py_compile storage/filter_plugins/append.py
+        run: |
+          python3 -m py_compile \
+            storage/filter_plugins/append.py \
+            developer/files/github-binaries/update.py
+
+      - name: validate github binaries manifest
+        run: |
+          python3 -m json.tool \
+            developer/files/github-binaries/tools.json > /dev/null
 
       - name: whitespace check
         run: git diff --check

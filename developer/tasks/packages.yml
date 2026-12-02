@@ -38,3 +38,5 @@
   community.general.snap_alias:
     name: git-delta-snap.delta
     alias: delta
+- name: setup github binaries
+  include_tasks: github_binaries.yml
