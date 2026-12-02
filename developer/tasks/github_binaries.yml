@@ -1,17 +1,23 @@
-- name: create github binaries libexec directory
+- name: create github binaries directory
   file:
-    path: /usr/local/libexec/github-binaries
+    path: /opt/github-binaries
     state: directory
+    owner: root
+    group: root
     mode: '0755'
 - name: install github binaries updater
   copy:
     src: github-binaries/update.py
-    dest: /usr/local/libexec/github-binaries/update.py
+    dest: /opt/github-binaries/update.py
+    owner: root
+    group: root
     mode: '0755'
 - name: install github binaries manifest
   copy:
     src: github-binaries/tools.yml
-    dest: /usr/local/libexec/github-binaries/tools.yml
+    dest: /opt/github-binaries/tools.yml
+    owner: root
+    group: root
     mode: '0644'
 - name: install github binaries systemd units
   copy:
@@ -29,7 +35,7 @@
     daemon_reload: true
 - name: update github binaries
   command:
-    cmd: /usr/local/libexec/github-binaries/update.py
+    cmd: /opt/github-binaries/update.py
   register: github_binaries_update
   changed_when: "'CHANGED ' in github_binaries_update.stdout"
 - name: remove legacy user binaries

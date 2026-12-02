@@ -16,8 +16,8 @@ add to /etc/ansible/hosts
 The developer role installs a daily systemd timer that updates `ghq` and
 `pinact` from GitHub Releases.
 
-    $ sudo /usr/local/libexec/github-binaries/update.py --dry-run
-    $ sudo /usr/local/libexec/github-binaries/update.py
+    $ sudo /opt/github-binaries/update.py --dry-run
+    $ sudo /opt/github-binaries/update.py
     $ journalctl -u github-binaries.service
 
 State is stored in `/var/lib/github-binaries/state.json`.
