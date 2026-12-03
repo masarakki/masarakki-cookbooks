@@ -1,5 +1,7 @@
 - name: setup locale
   include_tasks: system/locale.yml
+- name: setup sudoers
+  include_tasks: system/sudoers.yml
 - name: setup repositories
   include_tasks: system/repos.yml
 - name: install packages
