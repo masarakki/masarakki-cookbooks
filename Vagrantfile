@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 Vagrant.configure('2') do |config|
-  config.vm.box = 'ubuntu/jammy64'
+  config.vm.box = 'bento/ubuntu-26.04'
 
   config.vm.define 'storage' do |config|
     config.vm.hostname = 'storage'
