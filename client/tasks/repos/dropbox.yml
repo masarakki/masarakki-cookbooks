@@ -1,0 +1,22 @@
+- name: get dropbox package index
+  uri:
+    url: https://linux.dropbox.com/packages/ubuntu/
+    return_content: true
+  register: dropbox_package_index
+- name: find latest dropbox version
+  set_fact:
+    dropbox_version: "{{ dropbox_package_index.content | regex_findall('dropbox_([0-9]{4}\\.[0-9]{2}\\.[0-9]{2})_amd64\\.deb') | unique | sort | last }}"
+- name: get installed dropbox version
+  command:
+    argv:
+      - dpkg-query
+      - -W
+      - -f=${Version}
+      - dropbox
+  register: dropbox_installed
+  changed_when: false
+  failed_when: false
+- name: install dropbox
+  apt:
+    deb: "https://linux.dropbox.com/packages/ubuntu/dropbox_{{ dropbox_version }}_amd64.deb"
+  when: dropbox_installed.stdout | trim != dropbox_version
