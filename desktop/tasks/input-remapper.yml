@@ -1,0 +1,14 @@
+- name: install input-remapper
+  apt:
+    name: input-remapper
+
+- name: enable input-remapper daemon
+  ansible.builtin.systemd:
+    name: input-remapper-daemon
+    enabled: true
+
+- name: setup input-remapper presets for users
+  loop: "{{ users }}"
+  loop_control:
+    loop_var: user
+  include_tasks: input-remapper-user.yml

@@ -1,0 +1,27 @@
+- block:
+    - name: create input-remapper config directory
+      file:
+        path: $XDG_CONFIG_HOME/input-remapper-2
+        state: directory
+        mode: "0755"
+
+    - name: create input-remapper preset directory
+      file:
+        path: $XDG_CONFIG_HOME/input-remapper-2/presets/Logitech MX Vertical
+        state: directory
+        mode: "0755"
+
+    - name: copy input-remapper config
+      copy:
+        src: input-remapper/config.json
+        dest: $XDG_CONFIG_HOME/input-remapper-2/config.json
+
+    - name: copy input-remapper preset
+      copy:
+        src: input-remapper/presets/Logitech MX Vertical/mx-vertical.json
+        dest: >-
+          $XDG_CONFIG_HOME/input-remapper-2/presets/Logitech MX
+          Vertical/mx-vertical.json
+  become_user: "{{ user.name }}"
+  environment:
+    XDG_CONFIG_HOME: "/home/{{ user.name }}/.config"
