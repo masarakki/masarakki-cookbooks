@@ -1,0 +1,14 @@
+- name: install mx vertical hwdb remap
+  copy:
+    src: hwdb/90-mx-vertical.hwdb
+    dest: /etc/udev/hwdb.d/90-mx-vertical.hwdb
+    mode: "0644"
+  register: mx_vertical_hwdb
+
+- name: update hardware database
+  command: systemd-hwdb update
+  when: mx_vertical_hwdb.changed
+
+- name: apply hwdb to input devices
+  command: udevadm trigger --subsystem-match=input
+  when: mx_vertical_hwdb.changed

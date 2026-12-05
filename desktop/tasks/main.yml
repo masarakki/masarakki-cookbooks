@@ -1,1 +1,2 @@
 - include_tasks: steam.yml
+- include_tasks: hwdb.yml
