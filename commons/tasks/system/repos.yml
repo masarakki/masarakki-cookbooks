@@ -8,3 +8,5 @@
     dest: /var/lib/dpkg/arch
 - name: setup docker
   include_tasks: repos/docker.yml
+- name: setup tailscale
+  include_tasks: repos/tailscale.yml
