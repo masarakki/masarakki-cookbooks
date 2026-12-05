@@ -37,6 +37,13 @@ add to /etc/ansible/hosts
     [storage]
     xxx.xxx.xxx.xxx
 
+## tailscale
+
+`tailscaled` はインストール・有効化されますが、認証は状態を持つため自動化しません。
+各マシンで手動で実行してください。
+
+    $ sudo tailscale up
+
 ## github binaries
 
 The developer role installs a daily systemd timer that updates `ghq` and
