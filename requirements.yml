@@ -1,6 +1,9 @@
 roles:
   - name: ahharu.mdadm
+    version: 9f2f016d19e19574a7623053a13d2d7197532d0f
   - name: bertvv.samba
+    version: v2.7.1
 
 collections:
   - name: community.general
+    version: 14.1.0
