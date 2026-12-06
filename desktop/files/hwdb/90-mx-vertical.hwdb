@@ -1,0 +1,2 @@
+evdev:name:Logitech MX Vertical:*
+ KEYBOARD_KEY_90004=btn_middle
