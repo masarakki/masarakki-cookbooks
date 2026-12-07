@@ -1,6 +1,15 @@
 - get_url:
     url: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6125E2A8C77F2818FB7BD15B93C4A3FD7BB9C367
     dest: /etc/apt/keyrings/ansible.asc
-- apt_repository:
-    repo: deb [arch=amd64 signed-by=/etc/apt/keyrings/ansible.asc] https://ppa.launchpadcontent.net/ansible/ansible/ubuntu {{ ansible_facts['distribution_release'] }} main
-    filename: ansible
+- ansible.builtin.deb822_repository:
+    name: ansible
+    types:
+      - deb
+    uris: https://ppa.launchpadcontent.net/ansible/ansible/ubuntu
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components:
+      - main
+    architectures:
+      - amd64
+    signed_by: /etc/apt/keyrings/ansible.asc
+    state: present

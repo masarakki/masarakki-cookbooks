@@ -6,6 +6,11 @@
   copy:
     src: dpkg_arch
     dest: /var/lib/dpkg/arch
+- name: install apt repository dependencies
+  apt:
+    name:
+      - python3-debian
+    state: present
 - name: setup docker
   include_tasks: repos/docker.yml
 - name: setup tailscale
