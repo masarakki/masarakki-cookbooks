@@ -6,8 +6,12 @@
     - client
     - developer
   vars:
+    ptyxis_columns: 128
+    ptyxis_rows: 28
+    ptyxis_font_name: "HackGen35 Console 14"
     users:
       - name: masaki
+        ptyxis: true
         anyenvs:
           - rbenv
           - nodenv
