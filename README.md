@@ -54,3 +54,10 @@ The developer role installs a daily systemd timer that updates `ghq` and
     $ journalctl -u github-binaries.service
 
 State is stored in `/var/lib/github-binaries/state.json`.
+
+## fonts
+
+HackGen フォント一式を `/usr/share/fonts/truetype/hackgen` にインストールします。
+コンソールでは HackGen35 Console を使用します。
+フォント本体はリポジトリに同梱せず、GitHub Releases から取得します。
+HackGen は SIL Open Font License 1.1 で配布されています。

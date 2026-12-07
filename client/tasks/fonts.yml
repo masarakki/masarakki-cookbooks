@@ -1,0 +1,28 @@
+- name: install HackGen35 Console
+  vars:
+    hackgen_version: "2.10.0"
+    hackgen_font_dir: /usr/share/fonts/truetype/hackgen
+  block:
+    - name: create hackgen font directory
+      file:
+        path: "{{ hackgen_font_dir }}"
+        state: directory
+    - name: download HackGen
+      get_url:
+        url: "https://github.com/yuru7/HackGen/releases/download/v{{ hackgen_version }}/HackGen_v{{ hackgen_version }}.zip"
+        dest: "/var/tmp/HackGen_v{{ hackgen_version }}.zip"
+    - name: extract HackGen fonts
+      unarchive:
+        src: "/var/tmp/HackGen_v{{ hackgen_version }}.zip"
+        dest: "{{ hackgen_font_dir }}"
+        remote_src: true
+        extra_opts:
+          - -j
+        creates: "{{ hackgen_font_dir }}/HackGen-Regular.ttf"
+      register: hackgen_fonts
+    - name: update font cache
+      command:
+        argv:
+          - fc-cache
+          - -f
+      when: hackgen_fonts.changed
