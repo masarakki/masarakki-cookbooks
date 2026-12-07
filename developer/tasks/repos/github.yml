@@ -1,6 +1,15 @@
 - get_url:
     url: https://cli.github.com/packages/githubcli-archive-keyring.gpg
     dest: /etc/apt/keyrings/github-cli.gpg
-- apt_repository:
-    repo: deb [arch=amd64, signed-by=/etc/apt/keyrings/github-cli.gpg] https://cli.github.com/packages stable main
-    filename: github-cli
+- ansible.builtin.deb822_repository:
+    name: github-cli
+    types:
+      - deb
+    uris: https://cli.github.com/packages
+    suites: stable
+    components:
+      - main
+    architectures:
+      - amd64
+    signed_by: /etc/apt/keyrings/github-cli.gpg
+    state: present

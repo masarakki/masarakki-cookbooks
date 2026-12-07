@@ -2,6 +2,15 @@
     cmd: wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
     chdir: /usr/share/keyrings
     creates: microsoft.gpg
-- apt_repository:
-    repo: deb [arch=amd64, signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/code stable main
-    filename: vscode
+- ansible.builtin.deb822_repository:
+    name: vscode
+    types:
+      - deb
+    uris: https://packages.microsoft.com/repos/code
+    suites: stable
+    components:
+      - main
+    architectures:
+      - amd64
+    signed_by: /usr/share/keyrings/microsoft.gpg
+    state: present
