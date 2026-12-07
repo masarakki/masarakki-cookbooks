@@ -6,7 +6,11 @@
   file:
     path: "$XDG_CONFIG_HOME/git/config"
     state: touch
+    modification_time: preserve
+    access_time: preserve
 - name: create $XDG_CONFIG_HOME/git/ignore
   file:
     path: "$XDG_CONFIG_HOME/git/ignore"
     state: touch
+    modification_time: preserve
+    access_time: preserve
