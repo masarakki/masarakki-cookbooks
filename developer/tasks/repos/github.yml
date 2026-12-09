@@ -1,6 +1,7 @@
 - get_url:
     url: https://cli.github.com/packages/githubcli-archive-keyring.gpg
     dest: /etc/apt/keyrings/github-cli.gpg
+    force: true
 - ansible.builtin.deb822_repository:
     name: github-cli
     types:
