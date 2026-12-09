@@ -1,0 +1,22 @@
+- name: create dconf profile directory
+  file:
+    path: /etc/dconf/profile
+    state: directory
+    mode: "0755"
+
+- name: configure dconf profile
+  copy:
+    dest: /etc/dconf/profile/user
+    mode: "0644"
+    content: |
+      user-db:user
+      system-db:local
+
+- name: create dconf local database directory
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - /etc/dconf/db
+    - /etc/dconf/db/local.d

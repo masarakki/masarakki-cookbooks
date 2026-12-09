@@ -1,5 +1,9 @@
 - name: setup locale
   include_tasks: system/locale.yml
+- name: setup dconf
+  include_tasks: system/dconf.yml
+- name: setup keyboard
+  include_tasks: system/keyboard.yml
 - name: setup sudoers
   include_tasks: system/sudoers.yml
 - name: setup repositories

@@ -1,0 +1,33 @@
+- name: set keyboard options
+  lineinfile:
+    path: /etc/default/keyboard
+    regexp: "^XKBOPTIONS="
+    line: XKBOPTIONS="ctrl:nocaps"
+
+- name: configure system-wide xkb options
+  copy:
+    dest: /etc/dconf/db/local.d/00-input-sources
+    mode: "0644"
+    content: |
+      [org/gnome/desktop/input-sources]
+      xkb-options=['ctrl:nocaps']
+  register: dconf_input_sources
+
+- name: check dconf command
+  command:
+    argv:
+      - sh
+      - -c
+      - command -v dconf
+  register: dconf_command
+  changed_when: false
+  failed_when: false
+
+- name: update dconf database
+  command:
+    argv:
+      - dconf
+      - update
+  when:
+    - dconf_input_sources.changed
+    - dconf_command.rc == 0
