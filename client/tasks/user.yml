@@ -8,6 +8,8 @@
       include_tasks: user/zprofile.yml
     - name: setup fcitx5
       include_tasks: user/setup-fcitx5.yml
+    - name: setup gnome
+      include_tasks: user/gnome.yml
   become_user: "{{ user.name }}"
   environment:
     ZDOTDIR: "/home/{{ user.name }}/.config/zsh"

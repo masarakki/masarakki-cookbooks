@@ -1,0 +1,5 @@
+- name: disable automount-open
+  community.general.dconf:
+    key: /org/gnome/desktop/media-handling/automount-open
+    value: "false"
+    state: present
