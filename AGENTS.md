@@ -15,6 +15,11 @@
 - ロールには `defaults/`、`vars/`、`handlers/` はありません。設定は Playbook の `vars` とタスクファイルに直接記述されています。
 - `Vagrantfile` にはテスト用 VM である `laptop`、`desktop`、`storage` が定義され、それぞれ同名の Playbook に対応しています。`storage` VM は `.vagrant/disks/` 配下にディスクを作成します。
 
+## ADR
+
+- 設計・運用の判断前に `docs/adr/README.md` と関連する `Accepted` ADR を確認する。
+- 既存の決定を変更・追加する場合は `docs/adr/` に ADR を作成または更新する。置き換える場合は旧 ADR を `Superseded` にする。
+
 ## コマンド
 
 - 新規チェックアウト時は `ansible-galaxy install -r requirements.yml` を実行してください。`ahharu.mdadm` と `bertvv.samba` は外部ロールで、`roles/` は gitignore されています。
