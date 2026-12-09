@@ -13,3 +13,6 @@
 
 - [0000-template.md](0000-template.md) - テンプレート
 - [0001-use-architecture-decision-records.md](0001-use-architecture-decision-records.md) - ADRをリポジトリで管理する
+- [0002-separate-playbooks-by-machine-and-roles-by-concern.md](0002-separate-playbooks-by-machine-and-roles-by-concern.md) - Playbookはマシン種別、Roleは関心事で分離する
+- [0003-run-user-tasks-with-xdg-zdotdir-environment.md](0003-run-user-tasks-with-xdg-zdotdir-environment.md) - ユーザータスクは専用ユーザーとXDG/ZDOTDIR環境で実行する
+- [0004-use-vagrant-provision-as-verification.md](0004-use-vagrant-provision-as-verification.md) - 検証はVagrant provisionで行う
