@@ -2,6 +2,7 @@
   get_url:
     url: https://download.docker.com/linux/ubuntu/gpg
     dest: /etc/apt/keyrings/docker.asc
+    force: true
 - name: register docker apt repository
   ansible.builtin.deb822_repository:
     name: docker

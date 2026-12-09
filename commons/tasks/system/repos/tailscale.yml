@@ -2,6 +2,7 @@
   get_url:
     url: https://pkgs.tailscale.com/stable/ubuntu/{{ ansible_facts['distribution_release'] }}.noarmor.gpg
     dest: /etc/apt/keyrings/tailscale.gpg
+    force: true
 - name: register tailscale apt repository
   ansible.builtin.deb822_repository:
     name: tailscale
