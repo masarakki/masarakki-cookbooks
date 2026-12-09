@@ -8,6 +8,9 @@
       include_tasks: user/zprofile.yml
     - name: setup fcitx5
       include_tasks: user/setup-fcitx5.yml
+    - name: setup ptyxis
+      include_tasks: user/ptyxis.yml
+      when: user.ptyxis | default(false)
   become_user: "{{ user.name }}"
   environment:
     ZDOTDIR: "/home/{{ user.name }}/.config/zsh"

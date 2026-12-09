@@ -11,6 +11,9 @@
       - google-chrome-stable
       - code
       - fcitx5-mozc
+      - ptyxis
+      - dconf-cli
+      - python3-psutil
       - zsh
 - name: install snap packages
   community.general.snap:

@@ -1,0 +1,57 @@
+- name: setup ptyxis
+  vars:
+    ptyxis_profile_uuid: "54b4adf82d0b9570f2076f516accad8e"
+    ptyxis_profile_path: "/org/gnome/Ptyxis/Profiles/{{ ptyxis_profile_uuid }}"
+    ptyxis_settings:
+      - key: /org/gnome/Ptyxis/default-columns
+        value: "uint32 {{ ptyxis_columns }}"
+      - key: /org/gnome/Ptyxis/default-rows
+        value: "uint32 {{ ptyxis_rows }}"
+      - key: /org/gnome/Ptyxis/default-profile-uuid
+        value: "'{{ ptyxis_profile_uuid }}'"
+      - key: /org/gnome/Ptyxis/profile-uuids
+        value: "['{{ ptyxis_profile_uuid }}']"
+      - key: /org/gnome/Ptyxis/font-name
+        value: "'{{ ptyxis_font_name }}'"
+      - key: /org/gnome/Ptyxis/use-system-font
+        value: "false"
+      - key: "{{ ptyxis_profile_path }}/bold-is-bright"
+        value: "true"
+      - key: "{{ ptyxis_profile_path }}/custom-command"
+        value: "'tmux'"
+      - key: "{{ ptyxis_profile_path }}/label"
+        value: "'default'"
+      - key: "{{ ptyxis_profile_path }}/login-shell"
+        value: "false"
+      - key: "{{ ptyxis_profile_path }}/palette"
+        value: "'Ubuntu'"
+      - key: "{{ ptyxis_profile_path }}/use-custom-command"
+        value: "true"
+  block:
+    - name: start dbus session
+      command:
+        argv:
+          - dbus-daemon
+          - --session
+          - --fork
+          - --print-address=1
+          - --print-pid=1
+      register: ptyxis_dbus
+      changed_when: false
+    - name: configure ptyxis
+      community.general.dconf:
+        key: "{{ item.key }}"
+        value: "{{ item.value }}"
+      loop: "{{ ptyxis_settings }}"
+      loop_control:
+        label: "{{ item.key }}"
+      environment:
+        DBUS_SESSION_BUS_ADDRESS: "{{ ptyxis_dbus.stdout_lines[0] }}"
+  always:
+    - name: stop dbus session
+      command:
+        argv:
+          - kill
+          - "{{ ptyxis_dbus.stdout_lines[1] }}"
+      when: ptyxis_dbus is defined and ptyxis_dbus.stdout_lines | length > 1
+      changed_when: false
