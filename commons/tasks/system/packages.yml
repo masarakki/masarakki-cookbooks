@@ -1,3 +1,20 @@
-- apt:
+- name: install system packages
+  apt:
     name:
       - acl
+      - tailscale
+      - docker.io
+      - docker-compose-v2
+      - docker-buildx
+    update_cache: true
+- name: assign users to docker group
+  loop: "{{ users }}"
+  user:
+    name: "{{ item.name }}"
+    groups: docker
+    append: yes
+- name: enable tailscaled
+  systemd:
+    name: tailscaled
+    enabled: true
+    state: started

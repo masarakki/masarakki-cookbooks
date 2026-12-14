@@ -2,4 +2,5 @@
   apt:
     name:
       - vagrant
+      - steam
     update_cache: true

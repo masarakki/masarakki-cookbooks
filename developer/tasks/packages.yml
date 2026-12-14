@@ -24,6 +24,7 @@
       - gh
       - ansible
       - python3-yaml
+    update_cache: true
 - name: install snap packages
   community.general.snap:
     name:
