@@ -1,8 +1,10 @@
-- shell:
-    cmd: wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
-    chdir: /usr/share/keyrings
-    creates: microsoft.gpg
-- ansible.builtin.deb822_repository:
+- name: import microsoft apt key
+  get_url:
+    url: https://packages.microsoft.com/keys/microsoft.asc
+    dest: /etc/apt/keyrings/microsoft.asc
+    force: true
+- name: register vscode apt repository
+  ansible.builtin.deb822_repository:
     name: vscode
     types:
       - deb
@@ -12,5 +14,5 @@
       - main
     architectures:
       - amd64
-    signed_by: /usr/share/keyrings/microsoft.gpg
+    signed_by: /etc/apt/keyrings/microsoft.asc
     state: present

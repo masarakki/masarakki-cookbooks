@@ -14,12 +14,3 @@
       - main
     signed_by: /etc/apt/keyrings/tailscale.gpg
     state: present
-- name: install tailscale
-  apt:
-    name:
-      - tailscale
-- name: enable tailscaled
-  systemd:
-    name: tailscaled
-    enabled: true
-    state: started

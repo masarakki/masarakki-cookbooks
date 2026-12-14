@@ -11,5 +11,5 @@
     name:
       - python3-debian
     state: present
-- name: setup tailscale
+- name: setup tailscale repo
   include_tasks: repos/tailscale.yml
