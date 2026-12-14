@@ -3,4 +3,6 @@
     name:
       - vagrant
       - steam
+      - virtualbox
+      - virtualbox-dkms
     update_cache: true

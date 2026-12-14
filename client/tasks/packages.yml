@@ -13,6 +13,9 @@
       - fcitx5-mozc
       - zsh
       - dropbox
+      - colordiff
+      - nkf
+      - rlwrap
     update_cache: true
 - name: install snap packages
   community.general.snap:
