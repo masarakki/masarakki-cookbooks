@@ -19,3 +19,4 @@
 - [0005-prepare-agent-ready-issues.md](0005-prepare-agent-ready-issues.md) - agentが実装できるIssueに整えるプロセスを定める
 - [0006-prefer-idempotent-vendor-package-sources.md](0006-prefer-idempotent-vendor-package-sources.md) - ベンダーパッケージ導入は冪等に検査できる方法を優先する
 - [0007-use-ubuntu-docker-packages.md](0007-use-ubuntu-docker-packages.md) - DockerはUbuntuのdocker.ioパッケージを使う
+- [0008-structure-apt-repository-registration.md](0008-structure-apt-repository-registration.md) - aptリポジトリ登録とパッケージ導入を分離して構成する
