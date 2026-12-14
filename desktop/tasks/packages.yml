@@ -1,0 +1,5 @@
+- name: install desktop packages
+  apt:
+    name:
+      - vagrant
+    update_cache: true
