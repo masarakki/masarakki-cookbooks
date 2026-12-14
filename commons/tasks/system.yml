@@ -8,5 +8,7 @@
   include_tasks: system/sudoers.yml
 - name: setup repositories
   include_tasks: system/repos.yml
+- name: setup docker
+  include_tasks: system/docker.yml
 - name: install packages
   include_tasks: system/packages.yml
