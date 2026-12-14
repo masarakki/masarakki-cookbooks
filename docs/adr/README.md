@@ -18,3 +18,4 @@
 - [0004-use-vagrant-provision-as-verification.md](0004-use-vagrant-provision-as-verification.md) - 検証はVagrant provisionで行う
 - [0005-prepare-agent-ready-issues.md](0005-prepare-agent-ready-issues.md) - agentが実装できるIssueに整えるプロセスを定める
 - [0006-prefer-idempotent-vendor-package-sources.md](0006-prefer-idempotent-vendor-package-sources.md) - ベンダーパッケージ導入は冪等に検査できる方法を優先する
+- [0007-use-ubuntu-docker-packages.md](0007-use-ubuntu-docker-packages.md) - DockerはUbuntuのdocker.ioパッケージを使う

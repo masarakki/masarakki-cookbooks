@@ -11,7 +11,5 @@
     name:
       - python3-debian
     state: present
-- name: setup docker
-  include_tasks: repos/docker.yml
 - name: setup tailscale
   include_tasks: repos/tailscale.yml
