@@ -6,6 +6,8 @@
       - docker.io
       - docker-compose-v2
       - docker-buildx
+      - openssh-server
+      - nfs-common
     update_cache: true
 - name: assign users to docker group
   loop: "{{ users }}"

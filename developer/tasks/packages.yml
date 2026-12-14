@@ -16,11 +16,19 @@
       - libmysql++-dev
       - libpq-dev
       - libffi-dev
+      - bison
+      - libicu-dev
+      - libncurses-dev
+      - libnss3-dev
+      - libsasl2-dev
+      - libxslt1-dev
+      - libyaml-dev
 - name: install apt packages
   apt:
     name:
       - jq
       - git
+      - git-lfs
       - gh
       - ansible
       - python3-yaml
