@@ -1,0 +1,5 @@
+- name: install virtualization packages
+  apt:
+    name:
+      - virtualbox
+      - virtualbox-dkms

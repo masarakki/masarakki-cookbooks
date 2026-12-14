@@ -12,6 +12,9 @@
       - code
       - fcitx5-mozc
       - zsh
+      - colordiff
+      - nkf
+      - rlwrap
 - name: install snap packages
   community.general.snap:
     name:
