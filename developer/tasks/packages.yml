@@ -29,6 +29,7 @@
       - jq
       - git
       - git-lfs
+      - git-delta
       - gh
       - ansible
       - python3-yaml
@@ -37,16 +38,11 @@
   community.general.snap:
     name:
       - peco
-      - git-delta-snap
 - name: install snap packages (--classic)
   community.general.snap:
     name: "{{ item }}"
     classic: true
   loop:
     - aws-cli
-- name: alias snap
-  community.general.snap_alias:
-    name: git-delta-snap.delta
-    alias: delta
 - name: setup github binaries
   include_tasks: github_binaries.yml
