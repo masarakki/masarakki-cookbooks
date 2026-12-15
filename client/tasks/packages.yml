@@ -16,6 +16,7 @@
       - colordiff
       - nkf
       - rlwrap
+      - python3-psutil
     update_cache: true
 - name: install snap packages
   community.general.snap:
