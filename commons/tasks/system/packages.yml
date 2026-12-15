@@ -8,6 +8,7 @@
       - docker-buildx
       - openssh-server
       - nfs-common
+      - dconf-cli
     update_cache: true
 - name: assign users to docker group
   loop: "{{ users }}"

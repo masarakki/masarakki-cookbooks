@@ -17,6 +17,8 @@
       - nkf
       - rlwrap
       - python3-psutil
+      - python3-gi
+      - dbus
     update_cache: true
 - name: install snap packages
   community.general.snap:
