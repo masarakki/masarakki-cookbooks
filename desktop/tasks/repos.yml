@@ -1,2 +1,4 @@
 - name: setup hashicorp repos
   include_tasks: repos/hashicorp.yml
+- name: setup nvidia container toolkit repos
+  include_tasks: repos/nvidia-container-toolkit.yml

@@ -5,4 +5,5 @@
       - steam
       - virtualbox
       - virtualbox-dkms
+      - nvidia-container-toolkit
     update_cache: true

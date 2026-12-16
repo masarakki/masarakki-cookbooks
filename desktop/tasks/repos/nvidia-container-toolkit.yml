@@ -1,0 +1,17 @@
+- name: import nvidia container toolkit apt key
+  get_url:
+    url: https://nvidia.github.io/libnvidia-container/gpgkey
+    dest: /etc/apt/keyrings/nvidia-container-toolkit.asc
+    force: true
+- name: register nvidia container toolkit apt repository
+  ansible.builtin.deb822_repository:
+    name: nvidia-container-toolkit
+    types:
+      - deb
+    uris: https://nvidia.github.io/libnvidia-container/stable/deb/amd64
+    suites:
+      - /
+    architectures:
+      - amd64
+    signed_by: /etc/apt/keyrings/nvidia-container-toolkit.asc
+    state: present
