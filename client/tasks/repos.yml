@@ -4,3 +4,5 @@
   include_tasks: repos/microsoft.yml
 - name: setup dropbox repos
   include_tasks: repos/dropbox.yml
+- name: setup slack repos
+  include_tasks: repos/slack.yml

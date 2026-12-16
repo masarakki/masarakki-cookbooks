@@ -19,10 +19,15 @@
       - python3-psutil
       - python3-gi
       - dbus
+      - slack-desktop
     update_cache: true
+- name: remove obsolete snap packages
+  community.general.snap:
+    name:
+      - slack
+    state: absent
 - name: install snap packages
   community.general.snap:
     name:
       - discord
       - spotify
-      - slack
