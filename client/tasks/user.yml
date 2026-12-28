@@ -10,6 +10,8 @@
       include_tasks: user/setup-fcitx5.yml
     - name: setup gnome
       include_tasks: user/gnome.yml
+    - name: setup default browser
+      include_tasks: user/default-browser.yml
   become_user: "{{ user.name }}"
   environment:
     ZDOTDIR: "/home/{{ user.name }}/.config/zsh"
