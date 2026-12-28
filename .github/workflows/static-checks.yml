@@ -27,6 +27,15 @@ jobs:
             ansible-lint==26.1.1 \
             yamllint>=1.38.0
 
+      - name: cache ansible-galaxy
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.ansible/collections
+            ~/.ansible/roles
+          key: galaxy-${{ runner.os }}-${{ hashFiles('requirements.yml') }}
+          restore-keys: galaxy-${{ runner.os }}-
+
       - name: install galaxy dependencies
         run: |
           ansible-galaxy install -r requirements.yml
