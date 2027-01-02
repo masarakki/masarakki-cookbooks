@@ -28,7 +28,7 @@ jobs:
             yamllint>=1.38.0
 
       - name: cache ansible-galaxy
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.ansible/collections
