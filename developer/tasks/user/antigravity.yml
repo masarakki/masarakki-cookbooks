@@ -1,0 +1,14 @@
+# Antigravity CLI (agy) has no apt or snap package.
+# Per ADR 0006, this exception uses the official bootstrapper:
+# - Source: https://antigravity.google/cli/install.sh
+# - Verification: the script verifies SHA-512 against the release manifest
+#   before installing to $HOME/.local/bin/agy.
+# - Idempotency: skipped when $HOME/.local/bin/agy already exists (the
+#   script also checks for the binary and exits 0).
+# - Updates: agy self-updates in the background; check locally with
+#   `agy --version`.
+- name: install antigravity cli
+  shell:
+    cmd: set -o pipefail && curl -fsSL https://antigravity.google/cli/install.sh | bash
+    executable: /bin/bash
+    creates: "$HOME/.local/bin/agy"

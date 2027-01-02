@@ -1,0 +1,18 @@
+- name: import antigravity apt key
+  get_url:
+    url: https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg
+    dest: /etc/apt/keyrings/antigravity-app.asc
+    force: true
+- name: register antigravity app apt repository
+  ansible.builtin.deb822_repository:
+    name: antigravity-app
+    types:
+      - deb
+    uris: https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/
+    suites: antigravity-app-debian
+    components:
+      - main
+    architectures:
+      - amd64
+    signed_by: /etc/apt/keyrings/antigravity-app.asc
+    state: present

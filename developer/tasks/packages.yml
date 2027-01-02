@@ -33,6 +33,7 @@
       - gh
       - ansible
       - python3-yaml
+      - antigravity-app
     update_cache: true
 - name: install snap packages
   community.general.snap:
@@ -44,5 +45,10 @@
     classic: true
   loop:
     - aws-cli
+- name: install opencode snap
+  community.general.snap:
+    name: opencode
+    channel: 2/stable
+    classic: true
 - name: setup github binaries
   include_tasks: github_binaries.yml
