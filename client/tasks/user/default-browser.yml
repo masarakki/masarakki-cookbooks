@@ -1,0 +1,16 @@
+- name: set default browser to google chrome
+  community.general.ini_file:
+    path: $XDG_CONFIG_HOME/mimeapps.list
+    section: Default Applications
+    option: "{{ item }}"
+    value: google-chrome.desktop
+    no_extra_spaces: true
+  loop:
+    - text/html
+    - application/xhtml+xml
+    - x-scheme-handler/http
+    - x-scheme-handler/https
+    - x-scheme-handler/about
+    - x-scheme-handler/unknown
+    - x-scheme-handler/webcal
+    - x-scheme-handler/mailto
