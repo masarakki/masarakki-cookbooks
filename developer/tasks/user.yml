@@ -5,6 +5,8 @@
       include_tasks: user/prezto.yml
     - name: setup git
       include_tasks: user/git.yml
+    - name: setup antigravity cli
+      include_tasks: user/antigravity.yml
     #- name: setup gh
     #  include_tasks: user/gh.yml
   become_user: "{{ user.name }}"

@@ -2,3 +2,5 @@
   include_tasks: repos/github.yml
 - name: setup ansible repos
   include_tasks: repos/ansible.yml
+- name: setup antigravity repos
+  include_tasks: repos/antigravity.yml

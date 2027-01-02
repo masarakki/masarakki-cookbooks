@@ -1,0 +1,5 @@
+- name: install antigravity cli
+  shell:
+    cmd: set -o pipefail && curl -fsSL https://antigravity.google/cli/install.sh | bash
+    executable: /bin/bash
+    creates: "$HOME/.local/bin/agy"
